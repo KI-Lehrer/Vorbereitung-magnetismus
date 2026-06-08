@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Magnetismus-Quiz – Werde zum Magnet-Meister!</title>
+  <meta name="description" content="Ein interaktives Lernquiz zum Thema Magnetismus für die 5. Klasse. Teste dein Wissen über Metalle, Pole, Feldlinien, Elementarmagnete und das Erdmagnetfeld!">
+  <!-- Google Fonts: Outfit (headings) & Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Decorative Magnetic Field Lines -->
+  <div class="magnetic-bg-glow"></div>
+  <div class="magnetic-field-lines" id="bgFieldLines"></div>
+
+  <div class="container">
+    <header class="app-header">
+      <div class="logo-area">
+        <span class="logo-emoji pulse">🧲</span>
+        <h1 class="logo-text">Magnetismus-Labor</h1>
+      </div>
+      <p class="subtitle">NMG Testvorbereitung • 5. Klasse</p>
+    </header>
+
+    <main class="quiz-card">
+      
+      <!-- START SCREEN -->
+      <section id="start-screen" class="screen active">
+        <h2 class="section-title">Bist du bereit fürs Magnet-Quiz?</h2>
+        <p class="section-desc">Teste dein Wissen aus dem Dossier und werde zum echten Magnet-Experten! Gib deinen Namen ein und wähle einen Avatar aus.</p>
+        
+        <form id="start-form" onsubmit="event.preventDefault(); startQuiz();">
+          <div class="input-group">
+            <label for="username">Dein Name:</label>
+            <input type="text" id="username" placeholder="Schreibe deinen Namen hier..." required autocomplete="off">
+          </div>
+
+          <div class="avatar-selection-label">Wähle deinen Forschungs-Avatar:</div>
+          <div class="avatar-grid">
+            <div class="avatar-option selected" data-avatar="🧲">
+              <span class="avatar-emoji">🧲</span>
+              <span class="avatar-name">Magnet</span>
+            </div>
+            <div class="avatar-option" data-avatar="🧭">
+              <span class="avatar-emoji">🧭</span>
+              <span class="avatar-name">Kompass</span>
+            </div>
+            <div class="avatar-option" data-avatar="🌍">
+              <span class="avatar-emoji">🌍</span>
+              <span class="avatar-name">Erde</span>
+            </div>
+            <div class="avatar-option" data-avatar="🧪">
+              <span class="avatar-emoji">🧪</span>
+              <span class="avatar-name">Forscher/in</span>
+            </div>
+            <div class="avatar-option" data-avatar="⚡">
+              <span class="avatar-emoji">⚡</span>
+              <span class="avatar-name">Funke</span>
+            </div>
+            <div class="avatar-option" data-avatar="🔬">
+              <span class="avatar-emoji">🔬</span>
+              <span class="avatar-name">Mikroskop</span>
+            </div>
+          </div>
+
+          <div class="mode-selection">
+            <div class="mode-label">Wie viele Fragen möchtest du beantworten?</div>
+            <div class="mode-buttons">
+              <button type="button" class="mode-btn btn-secondary" data-length="10">10 Fragen (Kurz-Training)</button>
+              <button type="button" class="mode-btn btn-secondary selected" data-length="15">15 Fragen (Standard)</button>
+              <button type="button" class="mode-btn btn-secondary" data-length="20">20 Fragen (Herausforderung)</button>
+            </div>
+          </div>
+
+          <button type="submit" id="btn-start" class="btn btn-primary btn-large">
+            Quiz starten <span class="arrow">➔</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- QUIZ SCREEN -->
+      <section id="quiz-screen" class="screen">
+        <!-- Interactive Progress Bar (Magnet attracts Iron Clip) -->
+        <div class="progress-container">
+          <div class="progress-track">
+            <div class="progress-bar-fill" id="progress-bar-fill"></div>
+            <div class="progress-magnet" id="progress-magnet">🧲</div>
+            <div class="progress-target" id="progress-target">📎</div>
+          </div>
+          <div class="progress-text-row">
+            <span id="question-counter">Frage 1 von 15</span>
+            <span id="category-badge" class="badge">Kategorie</span>
+          </div>
+        </div>
+
+        <div class="question-container">
+          <h3 id="question-text">Hier steht die Frage?</h3>
+        </div>
+
+        <div id="options-container" class="options-grid">
+          <!-- Options will be generated dynamically -->
+          <button class="option-btn">Option 1</button>
+          <button class="option-btn">Option 2</button>
+          <button class="option-btn">Option 3</button>
+        </div>
+
+        <!-- Feedback Area -->
+        <div id="feedback-area" class="feedback-card hidden">
+          <div class="feedback-header">
+            <span id="feedback-icon">💡</span>
+            <h4 id="feedback-title">Rückmeldung</h4>
+          </div>
+          <p id="feedback-text">Das ist die Erklärung für diese Frage.</p>
+          <button id="btn-next" class="btn btn-primary" onclick="nextQuestion()">
+            Nächste Frage <span class="arrow">➔</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- RESULTS SCREEN -->
+      <section id="result-screen" class="screen">
+        <div class="result-header">
+          <div class="result-avatar-wrapper">
+            <span id="result-avatar" class="result-avatar-emoji">🧲</span>
+            <span class="result-crown">👑</span>
+          </div>
+          <h2 id="result-user-greeting">Super gemacht, Name!</h2>
+          <p class="section-desc">Du hast das Magnetismus-Quiz beendet. Hier ist deine Forschungs-Auswertung:</p>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value" id="stat-score">12 / 15</div>
+            <div class="stat-label">Richtige Antworten</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="stat-percent">80%</div>
+            <div class="stat-label">Erfolgsquote</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="stat-rank-title">Magnet-Forscher</div>
+            <div class="stat-label">Forschungs-Rang</div>
+          </div>
+        </div>
+
+        <!-- Recommendations and Study Tip -->
+        <div class="recommendation-card">
+          <h3>🔍 NMG-Lernempfehlung für dich:</h3>
+          <div id="recommendation-content">
+            <!-- Tip will be generated dynamically based on wrong answers -->
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button class="btn btn-primary" onclick="restartQuiz()">
+            Quiz nochmals starten 🔄
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="app-footer">
+      <p>Erstellt basierend auf dem Dossier «Magnetismus für die 5. Klasse»</p>
+    </footer>
+  </div>
+
+  <!-- Load script files -->
+  <script src="questions.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,796 @@
+/* ==========================================================================
+   CSS Reset & Variables (Design System)
+   ========================================================================== */
+:root {
+  /* Harmonious Color Palette (HSL) */
+  --bg-gradient-start: hsl(220, 45%, 12%);
+  --bg-gradient-end: hsl(230, 60%, 8%);
+  
+  --color-primary: hsl(210, 100%, 50%);
+  --color-primary-hover: hsl(210, 100%, 43%);
+  --color-primary-light: hsl(210, 100%, 95%);
+  
+  /* Magnet Colors */
+  --color-nordpol: hsl(354, 85%, 52%);
+  --color-nordpol-glow: hsla(354, 85%, 52%, 0.35);
+  --color-suedpol: hsl(200, 90%, 45%);
+  --color-suedpol-glow: hsla(200, 90%, 45%, 0.35);
+  
+  /* UI States */
+  --color-correct: hsl(142, 72%, 29%);
+  --color-correct-bg: hsl(142, 70%, 95%);
+  --color-correct-border: hsl(142, 72%, 45%);
+  
+  --color-wrong: hsl(354, 85%, 45%);
+  --color-wrong-bg: hsl(354, 80%, 96%);
+  --color-wrong-border: hsl(354, 85%, 60%);
+  
+  --color-text-dark: hsl(222, 47%, 11%);
+  --color-text-muted: hsl(220, 15%, 40%);
+  --color-white: hsl(0, 0%, 100%);
+  
+  /* Shadows & Glassmorphism */
+  --card-bg: rgba(255, 255, 255, 0.92);
+  --card-border: rgba(255, 255, 255, 0.5);
+  --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.15), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  
+  /* Fonts */
+  --font-family-body: 'Inter', system-ui, sans-serif;
+  --font-family-title: 'Outfit', system-ui, sans-serif;
+  
+  /* Border Radius */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family-body);
+  background: radial-gradient(circle at 50% 50%, var(--bg-gradient-start), var(--bg-gradient-end));
+  color: var(--color-white);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  padding: 20px;
+  position: relative;
+}
+
+/* ==========================================================================
+   Background Dynamics (Magnetic Fields & Glows)
+   ========================================================================== */
+.magnetic-bg-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 10% 20%, rgba(255, 50, 50, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(50, 150, 255, 0.08) 0%, transparent 40%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.magnetic-field-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.15;
+}
+
+/* ==========================================================================
+   App Layout
+   ========================================================================== */
+.container {
+  width: 100%;
+  max-width: 720px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.logo-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-emoji {
+  font-size: 2.5rem;
+  display: inline-block;
+}
+
+.logo-text {
+  font-family: var(--font-family-title);
+  font-size: 2.2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--color-nordpol), var(--color-suedpol));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.5px;
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  color: hsl(220, 20%, 75%);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Main Quiz Card (Glassmorphism)
+   ========================================================================== */
+.quiz-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  padding: 36px;
+  color: var(--color-text-dark);
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  min-height: 480px;
+  display: flex;
+  flex-direction: column;
+}
+
+.screen {
+  display: none;
+  flex-direction: column;
+  flex-grow: 1;
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.screen.active {
+  display: flex;
+}
+
+.section-title {
+  font-family: var(--font-family-title);
+  font-size: 1.65rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+  color: var(--color-text-dark);
+  text-align: center;
+}
+
+.section-desc {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+/* ==========================================================================
+   Form Elements & Setup Screen
+   ========================================================================== */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.input-group label {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--color-text-dark);
+}
+
+.input-group input {
+  font-family: var(--font-family-body);
+  font-size: 1.1rem;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  border: 2px solid hsl(220, 20%, 85%);
+  background: var(--color-white);
+  color: var(--color-text-dark);
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.input-group input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px hsla(210, 100%, 50%, 0.15);
+}
+
+/* Avatar Selection Grid */
+.avatar-selection-label {
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--color-text-dark);
+}
+
+.avatar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.avatar-option {
+  background: var(--color-white);
+  border: 2px solid hsl(220, 20%, 90%);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+}
+
+.avatar-option:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-md);
+}
+
+.avatar-option.selected {
+  border: 3px solid transparent;
+  background: linear-gradient(var(--color-white), var(--color-white)) padding-box,
+              linear-gradient(135deg, var(--color-nordpol), var(--color-suedpol)) border-box;
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: var(--shadow-md);
+}
+
+.avatar-emoji {
+  font-size: 2.2rem;
+  margin-bottom: 6px;
+  transition: transform 0.2s ease;
+}
+
+.avatar-option.selected .avatar-emoji {
+  transform: scale(1.15);
+}
+
+.avatar-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.avatar-option.selected .avatar-name {
+  color: var(--color-text-dark);
+}
+
+/* Mode Selection styling */
+.mode-selection {
+  margin-bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mode-label {
+  font-weight: 600;
+  color: var(--color-text-dark);
+}
+
+.mode-buttons {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 480px) {
+  .mode-buttons {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.mode-btn {
+  padding: 10px 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.btn {
+  font-family: var(--font-family-body);
+  font-weight: 700;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-primary), hsl(210, 100%, 40%));
+  color: var(--color-white);
+  box-shadow: 0 4px 10px rgba(0, 100, 255, 0.25);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 100, 255, 0.35);
+  background: linear-gradient(135deg, var(--color-primary-hover), hsl(210, 100%, 35%));
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: hsl(220, 20%, 94%);
+  color: var(--color-text-muted);
+  border: 2px solid hsl(220, 20%, 90%);
+}
+
+.btn-secondary:hover {
+  background: hsl(220, 20%, 90%);
+  color: var(--color-text-dark);
+}
+
+.btn-secondary.selected {
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.btn-large {
+  width: 100%;
+  padding: 16px;
+  font-size: 1.15rem;
+}
+
+.arrow {
+  transition: transform 0.2s ease;
+}
+
+.btn:hover .arrow {
+  transform: translateX(4px);
+}
+
+/* ==========================================================================
+   Quiz Interface (Active gameplay)
+   ========================================================================== */
+.progress-container {
+  margin-bottom: 24px;
+}
+
+.progress-track {
+  height: 24px;
+  background: hsl(220, 20%, 90%);
+  border-radius: 12px;
+  position: relative;
+  overflow: visible; /* Let magnet/clip float slightly outside vertical boundaries */
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.08);
+}
+
+.progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--color-suedpol), var(--color-nordpol));
+  border-radius: 12px;
+  transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.progress-magnet {
+  font-size: 24px;
+  position: absolute;
+  top: -8px;
+  left: 0%;
+  transform: translateX(-50%) rotate(45deg);
+  transition: left 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+}
+
+.progress-target {
+  font-size: 20px;
+  position: absolute;
+  top: -6px;
+  right: 12px;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+}
+
+.progress-target.attracted {
+  animation: clipSucked 0.4s ease-out forwards;
+}
+
+.progress-text-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+/* Badge for categories */
+.badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  color: var(--color-white);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge.cat-metal { background: hsl(220, 30%, 45%); }
+.badge.cat-pole { background: var(--color-nordpol); }
+.badge.cat-inside { background: hsl(35, 85%, 45%); }
+.badge.cat-field { background: var(--color-suedpol); }
+.badge.cat-earth { background: hsl(150, 70%, 35%); }
+
+/* Question Display */
+.question-container {
+  margin-bottom: 24px;
+  flex-grow: 0;
+}
+
+#question-text {
+  font-family: var(--font-family-title);
+  font-size: 1.35rem;
+  line-height: 1.45;
+  color: var(--color-text-dark);
+  font-weight: 800;
+}
+
+/* Options Grid */
+.options-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.option-btn {
+  font-family: var(--font-family-body);
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-align: left;
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  border: 2px solid hsl(220, 20%, 88%);
+  background: var(--color-white);
+  color: var(--color-text-dark);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  outline: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+.option-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-md);
+  background: var(--color-primary-light);
+}
+
+.option-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.option-btn:disabled {
+  cursor: not-allowed;
+}
+
+/* State Classes for option clicks */
+.option-btn.correct-choice {
+  border-color: var(--color-correct-border);
+  background-color: var(--color-correct-bg);
+  color: var(--color-correct);
+  box-shadow: var(--shadow-md);
+}
+
+.option-btn.wrong-choice {
+  border-color: var(--color-wrong-border);
+  background-color: var(--color-wrong-bg);
+  color: var(--color-wrong);
+  box-shadow: var(--shadow-md);
+}
+
+.option-btn.correct-sibling {
+  border-color: var(--color-correct-border);
+  background-color: var(--color-correct-bg);
+  color: var(--color-correct);
+  opacity: 0.9;
+}
+
+.option-btn.faded {
+  opacity: 0.45;
+}
+
+/* Shake feedback for wrong option selection */
+.shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+/* Pop feedback for correct option selection */
+.pop {
+  animation: pop 0.4s ease-out;
+}
+
+/* ==========================================================================
+   Feedback Card (Learning Info)
+   ========================================================================== */
+.feedback-card {
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin-top: 10px;
+  animation: slideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.feedback-card.correct-feedback {
+  background: hsl(142, 65%, 96%);
+  border-left: 5px solid var(--color-correct-border);
+}
+
+.feedback-card.wrong-feedback {
+  background: hsl(354, 75%, 97%);
+  border-left: 5px solid var(--color-wrong-border);
+}
+
+.feedback-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#feedback-icon {
+  font-size: 1.5rem;
+}
+
+#feedback-title {
+  font-family: var(--font-family-title);
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.correct-feedback #feedback-title { color: var(--color-correct); }
+.wrong-feedback #feedback-title { color: var(--color-wrong); }
+
+#feedback-text {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--color-text-dark);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Results Screen & Statistics
+   ========================================================================== */
+.result-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.result-avatar-wrapper {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 16px;
+}
+
+.result-avatar-emoji {
+  font-size: 4.5rem;
+  display: block;
+}
+
+.result-crown {
+  font-size: 2.2rem;
+  position: absolute;
+  top: -20px;
+  right: -10px;
+  transform: rotate(20deg);
+  animation: bounce 2s infinite ease-in-out;
+}
+
+#result-user-greeting {
+  font-family: var(--font-family-title);
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--color-text-dark);
+  margin-bottom: 6px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.stat-card {
+  background: var(--color-white);
+  border: 1px solid hsl(220, 20%, 90%);
+  border-radius: var(--radius-md);
+  padding: 16px 10px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.stat-value {
+  font-family: var(--font-family-title);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--color-primary);
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Recommendation Section */
+.recommendation-card {
+  background: hsl(220, 20%, 95%);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin-bottom: 28px;
+  border: 1px solid hsl(220, 20%, 90%);
+}
+
+.recommendation-card h3 {
+  font-family: var(--font-family-title);
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.recommendation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+
+.rec-item {
+  display: flex;
+  gap: 10px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.rec-icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.rec-text {
+  color: var(--color-text-dark);
+}
+
+.rec-text strong {
+  color: var(--color-primary-hover);
+}
+
+.result-actions {
+  display: flex;
+  justify-content: center;
+}
+
+.result-actions .btn {
+  padding: 14px 28px;
+}
+
+/* ==========================================================================
+   App Footer
+   ========================================================================== */
+.app-footer {
+  text-align: center;
+  font-size: 0.8rem;
+  color: hsl(220, 20%, 65%);
+}
+
+/* ==========================================================================
+   Animations
+   ========================================================================== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+@keyframes pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0) rotate(20deg); }
+  50% { transform: translateY(-6px) rotate(25deg); }
+}
+
+@keyframes clipSucked {
+  0% { transform: scale(1) rotate(0deg); opacity: 1; }
+  50% { transform: scale(1.4) rotate(45deg); opacity: 0.7; }
+  100% { transform: scale(0) translate(-30px, -20px) rotate(90deg); opacity: 0; }
+}
+
+.pulse {
+  animation: pulseLogo 3s infinite ease-in-out;
+}
+
+@keyframes pulseLogo {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.08) rotate(-5deg); }
+}
+
+/* ==========================================================================
+   SVG Field Lines CSS Injection
+   ========================================================================== */
+#bgFieldLines svg {
+  width: 100%;
+  height: 100%;
+}
+.field-line {
+  fill: none;
+  stroke: url(#lineGradient);
+  stroke-width: 1.5;
+  stroke-dasharray: 6, 12;
+  animation: dash 40s linear infinite;
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -1000;
+  }
+}
